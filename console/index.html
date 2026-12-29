@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>wdl-nats · 监控运维台（静态演示）</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">W</div>
+      <div>
+        <div class="brand-title">wdl-nats</div>
+        <div class="brand-sub">监控运维台 · 静态演示</div>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="视图切换">
+      <button type="button" class="tab active" data-view="overview">总览</button>
+      <button type="button" class="tab" data-view="streams">Streams</button>
+      <button type="button" class="tab" data-view="connections">连接</button>
+      <button type="button" class="tab" data-view="lab">实验室</button>
+    </nav>
+    <div class="top-actions">
+      <span class="badge">演示数据 · 未连接后端</span>
+      <button type="button" id="themeBtn" class="ghost-btn">深色</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="view-overview" class="view-panel">
+      <div class="page-head">
+        <h1>运行总览</h1>
+        <p>自研轻量监控运维界面示例 · 纯静态展示，不连接消息服务</p>
+      </div>
+
+      <div class="health-row">
+        <span class="pill ok">服务状态 · 正常</span>
+        <span class="pill ok">慢消费者 · 0</span>
+        <span class="pill ok">连接水位 · 32%</span>
+        <span class="pill ok">JS 存储 · 18%</span>
+        <span class="pill warn">积压提醒 · 128</span>
+      </div>
+
+      <div class="grid-stats">
+        <div class="stat-card"><div class="stat-label">当前连接</div><div class="stat-value">1,280</div><div class="stat-meta">上限 5,000</div></div>
+        <div class="stat-card"><div class="stat-label">入站速率</div><div class="stat-value">42.6k</div><div class="stat-meta">msg / s</div></div>
+        <div class="stat-card"><div class="stat-label">出站速率</div><div class="stat-value">41.9k</div><div class="stat-meta">msg / s</div></div>
+        <div class="stat-card warn"><div class="stat-label">消费积压</div><div class="stat-value">128</div><div class="stat-meta">待确认消息</div></div>
+      </div>
+
+      <div class="panel chart-panel">
+        <div class="panel-head"><span>消息吞吐趋势</span><span class="muted">近 1 小时 · 示例曲线</span></div>
+        <svg id="trendChart" viewBox="0 0 720 160" preserveAspectRatio="none" role="img" aria-label="消息吞吐趋势示例图">
+          <defs>
+            <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <line x1="0" y1="40" x2="720" y2="40" class="grid-line" />
+          <line x1="0" y1="90" x2="720" y2="90" class="grid-line" />
+          <line x1="0" y1="140" x2="720" y2="140" class="grid-line" />
+          <polygon id="trendArea" fill="url(#areaGrad)" />
+          <polyline id="trendLine" fill="none" stroke="var(--accent)" stroke-width="2.5" />
+        </svg>
+      </div>
+
+      <div class="grid-two">
+        <div class="panel">
+          <div class="panel-head"><span>Stream 概览</span><span class="muted">示例数据</span></div>
+          <table>
+            <thead><tr><th>名称</th><th>Subject</th><th>消息数</th><th>状态</th></tr></thead>
+            <tbody>
+              <tr><td>EVENTS</td><td>events.&gt;</td><td class="mono">1,280,432</td><td><span class="pill ok">正常</span></td></tr>
+              <tr><td>TASKS</td><td>tasks.&gt;</td><td class="mono">328,910</td><td><span class="pill ok">正常</span></td></tr>
+              <tr><td>AUDIT</td><td>audit.&gt;</td><td class="mono">96,204</td><td><span class="pill ok">正常</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><span>消费者健康</span><span class="muted">示例数据</span></div>
+          <table>
+            <thead><tr><th>消费者</th><th>待确认</th><th>吞吐</th><th>状态</th></tr></thead>
+            <tbody>
+              <tr><td>consumer-order</td><td class="mono">42</td><td class="mono">12.4k/s</td><td><span class="pill ok">正常</span></td></tr>
+              <tr><td>consumer-event</td><td class="mono">86</td><td class="mono">28.1k/s</td><td><span class="pill warn">积压</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-streams" class="view-panel hidden">
+      <div class="page-head"><h1>Streams</h1><p>持久化事件流概览 · 静态示例</p></div>
+      <div class="panel">
+        <table>
+          <thead><tr><th>名称</th><th>Subject</th><th>保留策略</th><th>消息上限</th><th>状态</th></tr></thead>
+          <tbody>
+            <tr><td>EVENTS</td><td>events.&gt;</td><td>limits</td><td class="mono">10,000,000</td><td><span class="pill ok">正常</span></td></tr>
+            <tr><td>TASKS</td><td>tasks.&gt;</td><td>limits</td><td class="mono">5,000,000</td><td><span class="pill ok">正常</span></td></tr>
+            <tr><td>AUDIT</td><td>audit.&gt;</td><td>limits</td><td class="mono">10,000,000</td><td><span class="pill ok">正常</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="view-connections" class="view-panel hidden">
+      <div class="page-head"><h1>连接</h1><p>客户端连接概览 · 静态示例</p></div>
+      <div class="panel">
+        <table>
+          <thead><tr><th>客户端</th><th>类型</th><th>订阅数</th><th>状态</th></tr></thead>
+          <tbody>
+            <tr><td>gateway-a</td><td>publisher</td><td class="mono">1</td><td><span class="pill ok">在线</span></td></tr>
+            <tr><td>worker-b</td><td>subscriber</td><td class="mono">3</td><td><span class="pill ok">在线</span></td></tr>
+            <tr><td>consumer-c</td><td>subscriber</td><td class="mono">2</td><td><span class="pill ok">在线</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="view-lab" class="view-panel hidden">
+      <div class="page-head"><h1>消息实验室</h1><p>压测结果样式示例 · 不执行真实压测</p></div>
+      <div class="grid-stats">
+        <div class="stat-card"><div class="stat-label">示例吞吐</div><div class="stat-value">86.4k</div><div class="stat-meta">msg / s</div></div>
+        <div class="stat-card"><div class="stat-label">成功发布</div><div class="stat-value">1,000,000</div><div class="stat-meta">条</div></div>
+        <div class="stat-card"><div class="stat-label">平均延迟</div><div class="stat-value">1.8</div><div class="stat-meta">ms</div></div>
+        <div class="stat-card"><div class="stat-label">失败数</div><div class="stat-value">0</div><div class="stat-meta">条</div></div>
+      </div>
+      <div class="panel note">此页面为静态界面示例，仅展示布局与指标样式；不连接 Go 框架，不发起任何消息发布或消费请求。</div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
